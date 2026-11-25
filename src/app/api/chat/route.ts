@@ -1,7 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 
-const MODEL_NAME = "gemini-4-hydrogen";
+const FALLBACK_MODELS = [
+  "gemini-4-hydrogen",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-4-argon",
+] as const;
 
 const SYSTEM_INSTRUCTION = `You are BizSphere AI – Your Smart Business Assistant.
 
@@ -28,6 +33,34 @@ interface ChatRequestBody {
   message?: string;
   previousInteractionId?: string;
   history?: ChatHistoryItem[];
+}
+
+function buildInputWithHistory(message: string, history?: ChatHistoryItem[]): string {
+  if (!Array.isArray(history) || history.length === 0) {
+    return message;
+  }
+
+  const historyContext = history
+    .slice(-10)
+    .map(
+      (item) =>
+        `${item.role === "user" ? "User" : "BizSphere AI"}: ${item.content}`
+    )
+    .join("\n\n");
+
+  return `Conversation so far:\n${historyContext}\n\nLatest User Question: ${message}`;
+}
+
+function isAuthError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message.toLowerCase() : "";
+  return (
+    message.includes("api key") ||
+    message.includes("api_key") ||
+    message.includes("permission_denied") ||
+    message.includes("unauthorized") ||
+    message.includes("401") ||
+    message.includes("403")
+  );
 }
 
 export async function POST(req: NextRequest) {
@@ -69,87 +102,71 @@ export async function POST(req: NextRequest) {
   }
 
   const ai = new GoogleGenAI({ apiKey });
+  const statelessInput = buildInputWithHistory(message, body.history);
+  let lastError: unknown = null;
 
-  try {
-    let interaction;
+  for (let i = 0; i < FALLBACK_MODELS.length; i++) {
+    const model = FALLBACK_MODELS[i];
+    const usePreviousId = i === 0 && Boolean(body.previousInteractionId);
 
-    if (body.previousInteractionId) {
-      try {
-        interaction = await ai.interactions.create({
-          model: MODEL_NAME,
-          input: message,
-          system_instruction: SYSTEM_INSTRUCTION,
-          previous_interaction_id: body.previousInteractionId,
-        });
-      } catch {
-        // Fallback to stateless history context if previous interaction expired or failed
-        const historyContext = Array.isArray(body.history)
-          ? body.history
-              .slice(-10)
-              .map(
-                (item) =>
-                  `${item.role === "user" ? "User" : "BizSphere AI"}: ${item.content}`
-              )
-              .join("\n\n")
-          : "";
+    try {
+      const interaction = await ai.interactions.create({
+        model,
+        input: usePreviousId ? message : statelessInput,
+        system_instruction: SYSTEM_INSTRUCTION,
+        ...(usePreviousId
+          ? { previous_interaction_id: body.previousInteractionId }
+          : {}),
+      });
 
-        const combinedInput = historyContext
-          ? `Conversation so far:\n${historyContext}\n\nLatest User Question: ${message}`
-          : message;
-
-        interaction = await ai.interactions.create({
-          model: MODEL_NAME,
-          input: combinedInput,
-          system_instruction: SYSTEM_INSTRUCTION,
+      const reply = interaction.output_text?.trim();
+      if (reply) {
+        return NextResponse.json({
+          reply,
+          interactionId: interaction.id,
         });
       }
-    } else {
-      const historyContext =
-        Array.isArray(body.history) && body.history.length > 0
-          ? body.history
-              .slice(-10)
-              .map(
-                (item) =>
-                  `${item.role === "user" ? "User" : "BizSphere AI"}: ${item.content}`
-              )
-              .join("\n\n")
-          : "";
+    } catch (error) {
+      lastError = error;
+      console.warn(`Gemini model ${model} failed:`, error);
 
-      const combinedInput = historyContext
-        ? `Conversation so far:\n${historyContext}\n\nLatest User Question: ${message}`
-        : message;
+      if (isAuthError(error)) {
+        break;
+      }
 
-      interaction = await ai.interactions.create({
-        model: MODEL_NAME,
-        input: combinedInput,
-        system_instruction: SYSTEM_INSTRUCTION,
-      });
+      // If previousInteractionId failed on primary model, retry once statelessly on the same model
+      if (usePreviousId) {
+        try {
+          const retryInteraction = await ai.interactions.create({
+            model,
+            input: statelessInput,
+            system_instruction: SYSTEM_INSTRUCTION,
+          });
+          const retryReply = retryInteraction.output_text?.trim();
+          if (retryReply) {
+            return NextResponse.json({
+              reply: retryReply,
+              interactionId: retryInteraction.id,
+            });
+          }
+        } catch (retryError) {
+          lastError = retryError;
+          console.warn(`Stateless retry on ${model} failed:`, retryError);
+        }
+      }
     }
-
-    const reply = interaction.output_text?.trim();
-    if (!reply) {
-      return NextResponse.json(
-        { error: "No response text was returned by the AI model. Please try again." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({
-      reply,
-      interactionId: interaction.id,
-    });
-  } catch (error) {
-    console.error("Gemini API error:", error);
-    const errorMessage =
-      error instanceof Error
-        ? error.message
-        : "Failed to generate a response from Gemini API.";
-
-    return NextResponse.json(
-      {
-        error: `AI service error: ${errorMessage}`,
-      },
-      { status: 500 }
-    );
   }
+
+  console.error("All Gemini models failed:", lastError);
+  const errorMessage =
+    lastError instanceof Error
+      ? lastError.message
+      : "Failed to generate a response from Gemini API.";
+
+  return NextResponse.json(
+    {
+      error: `AI service error: ${errorMessage}`,
+    },
+    { status: 503 }
+  );
 }
