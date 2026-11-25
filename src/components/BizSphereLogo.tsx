@@ -13,12 +13,16 @@ export function BizSphereLogo({ size = "md", className = "" }: BizSphereLogoProp
       ? "h-12 w-12 rounded-2xl"
       : "h-10 w-10 rounded-xl";
 
+  const svgSize = size === "sm" ? 22 : size === "lg" ? 32 : 26;
+
   return (
     <div
       className={`relative inline-flex shrink-0 items-center justify-center bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 text-white shadow-md shadow-indigo-500/25 ${dimensions} ${className}`}
       aria-hidden="true"
     >
       <svg
+        width={svgSize}
+        height={svgSize}
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

@@ -210,9 +210,8 @@ export function ChatInterface() {
               href="/poster"
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700 sm:text-sm"
             >
-              <FileText className="h-4 w-4" />
-              <span className="hidden sm:inline">Project Poster</span>
-              <span className="sm:hidden">Poster</span>
+              <FileText className="h-4 w-4 shrink-0" />
+              <span>Poster</span>
             </Link>
 
             <button
