@@ -14,15 +14,15 @@ body {
 }
 
 @page {
-  size: A4 portrait;
+  size: A3 portrait;
   margin: 0;
 }
 
 @media print {
   html,
   body {
-    width: 210mm;
-    height: 297mm;
+    width: 297mm;
+    height: 420mm;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
@@ -35,10 +35,10 @@ body {
   }
 
   .poster-sheet {
-    width: 210mm !important;
-    height: 297mm !important;
-    min-height: 297mm !important;
-    max-height: 297mm !important;
+    width: 297mm !important;
+    height: 420mm !important;
+    min-height: 420mm !important;
+    max-height: 420mm !important;
     margin: 0 !important;
     box-shadow: none !important;
     border: none !important;
