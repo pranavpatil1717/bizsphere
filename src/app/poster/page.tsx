@@ -17,107 +17,6 @@ import {
   User,
 } from "lucide-react";
 
-function ZealCrestLogo() {
-  return (
-    <svg
-      width="82"
-      height="82"
-      viewBox="0 0 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-[78px] w-[78px] shrink-0"
-      aria-label="Zeal Education Society Emblem"
-    >
-      <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="3.5" />
-      <circle cx="50" cy="50" r="35" fill="#EFF6FF" stroke="#1E3A8A" strokeWidth="2" />
-      <path id="topArc" d="M 16 50 A 34 34 0 0 1 84 50" fill="none" />
-      <text fill="#1E3A8A" fontSize="6.5" fontWeight="800" letterSpacing="1.1">
-        <textPath href="#topArc" startOffset="50%" textAnchor="middle">
-          ZEAL EDUCATION SOCIETY
-        </textPath>
-      </text>
-      <text
-        x="50"
-        y="46"
-        textAnchor="middle"
-        fill="#1E3A8A"
-        fontSize="16"
-        fontWeight="900"
-        fontFamily="serif"
-      >
-        ZES
-      </text>
-      <path d="M33 54H67" stroke="#1E3A8A" strokeWidth="2" strokeLinecap="round" />
-      <text
-        x="50"
-        y="65"
-        textAnchor="middle"
-        fill="#1D4ED8"
-        fontSize="7.5"
-        fontWeight="800"
-      >
-        PUNE
-      </text>
-      <rect x="22" y="81" width="56" height="14" rx="7" fill="#1E3A8A" />
-      <text
-        x="50"
-        y="90.5"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontSize="7.2"
-        fontWeight="800"
-        letterSpacing="0.5"
-      >
-        ESTD-1996
-      </text>
-    </svg>
-  );
-}
-
-function ThirtyYearsBadge() {
-  return (
-    <svg
-      width="78"
-      height="88"
-      viewBox="0 0 90 104"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-[82px] w-[72px] shrink-0"
-      aria-label="30 Years of Excellence"
-    >
-      {/* Red ribbon tails */}
-      <path d="M27 66L20 98L34 89L42 98L45 70" fill="#DC2626" />
-      <path d="M63 66L70 98L56 89L48 98L45 70" fill="#B91C1C" />
-      {/* Scalloped gold medal */}
-      <circle cx="45" cy="42" r="34" fill="#D97706" />
-      <circle cx="45" cy="42" r="30" fill="#FDE68A" stroke="#B45309" strokeWidth="2" />
-      <circle cx="45" cy="42" r="24" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" strokeDasharray="3 2" />
-      <text
-        x="45"
-        y="44"
-        textAnchor="middle"
-        fill="#92400E"
-        fontSize="24"
-        fontWeight="900"
-        fontFamily="serif"
-      >
-        30
-      </text>
-      <text
-        x="45"
-        y="56"
-        textAnchor="middle"
-        fill="#92400E"
-        fontSize="8.5"
-        fontWeight="800"
-        letterSpacing="1"
-      >
-        YEARS
-      </text>
-    </svg>
-  );
-}
-
 function GeminiSparkle({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
@@ -214,65 +113,81 @@ export default function PosterPage() {
 
       {/* A3 Portrait Poster Sheet (297mm x 420mm) */}
       <article className="poster-sheet mx-auto flex w-full max-w-[297mm] flex-col overflow-hidden rounded-xl border border-slate-400 bg-[#08193d] shadow-2xl md:min-h-[420mm]">
-        {/* 1. TOP INSTITUTIONAL WHITE HEADER */}
-        <header className="bg-white px-7 pt-4 pb-3 text-slate-900">
-          <div className="flex items-center justify-between gap-4">
-            <ZealCrestLogo />
+        {/* 1. TOP INSTITUTIONAL HEADER (Exact Zeal Education Society Logos + Banner) */}
+        <header className="bg-[linear-gradient(90deg,#c5dffb_0%,#eaf3ff_22%,#ffffff_50%,#eaf3ff_78%,#c5dffb_100%)] px-5 pt-2.5 pb-0 text-slate-900">
+          <div className="flex items-center justify-center gap-5 sm:gap-7">
+            <img
+              src="/images/zeal-crest.png"
+              alt="Zeal Education Society Logo"
+              width={88}
+              height={95}
+              className="h-[88px] w-auto shrink-0 object-contain mix-blend-multiply"
+            />
 
-            <div className="text-center">
-              <div className="font-serif text-[44px] font-black leading-none tracking-tight text-[#0f2557]">
+            <div className="text-center leading-none">
+              <div className="font-serif text-[42px] font-black tracking-tight text-[#082f73] sm:text-[46px]">
                 ZEAL
               </div>
-              <div className="mt-0.5 font-serif text-[20px] font-extrabold tracking-[0.14em] text-[#0f2557]">
+              <div className="mt-0.5 font-serif text-[18px] font-extrabold tracking-[0.06em] text-[#082f73] sm:text-[21px]">
                 EDUCATION SOCIETY
               </div>
-              <div className="mt-1 text-[11px] font-bold tracking-[0.22em] text-slate-600">
+              <div className="mt-1 text-[10.5px] font-bold tracking-[0.2em] text-slate-800">
                 NARHE &nbsp;|&nbsp; PUNE &nbsp;|&nbsp; INDIA
               </div>
-              <div className="text-[11px] font-semibold text-blue-700">
+              <div className="mt-0.5 text-[11px] font-semibold text-[#082f73]">
                 www.zealeducation.com
               </div>
             </div>
 
-            <ThirtyYearsBadge />
+            <div className="h-[78px] w-[1.5px] shrink-0 bg-[#082f73]/75" aria-hidden="true" />
+
+            <img
+              src="/images/zeal-30yrs.png"
+              alt="30 Years of Excellence"
+              width={78}
+              height={95}
+              className="h-[88px] w-auto shrink-0 object-contain mix-blend-multiply"
+            />
+          </div>
+
+          {/* Accreditation Pill Bar */}
+          <div className="mt-1.5 flex justify-center">
+            <div className="w-full max-w-[96%] rounded-t-xl border border-b-0 border-[#1d4ed8]/60 bg-white/80 px-4 py-1 text-center text-[11.5px] font-black tracking-[0.12em] text-[#082f73]">
+              AUTONOMOUS INSTITUTE &nbsp;|&nbsp; NAAC A+ &nbsp;|&nbsp; NBA ACCREDITED &nbsp;|&nbsp; PUNE &nbsp;|&nbsp; INDIA
+            </div>
           </div>
         </header>
 
-        {/* Accreditation Ribbon */}
-        <div className="border-y border-blue-200 bg-[#dbeafe] px-6 py-1.5 text-center text-[12px] font-extrabold tracking-[0.12em] text-[#0f2557]">
-          AUTONOMOUS INSTITUTE &nbsp;|&nbsp; NAAC A+ &nbsp;|&nbsp; NBA ACCREDITED &nbsp;|&nbsp; PUNE &nbsp;|&nbsp; INDIA
-        </div>
-
         {/* 2. HERO PROJECT BANNER */}
-        <section className="relative bg-gradient-to-r from-[#061434] via-[#0b2152] to-[#061434] px-7 py-5 text-white">
-          <div className="flex flex-col items-center justify-between gap-5 md:flex-row print:flex-row">
-            <div className="flex items-center gap-5">
+        <section className="relative bg-gradient-to-r from-[#061434] via-[#0b2152] to-[#061434] px-6 py-4 text-white">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row print:flex-row">
+            <div className="flex items-center gap-4">
               <BizSphereHeroBadge />
 
               <div>
-                <h1 className="text-[46px] font-black leading-none tracking-tight sm:text-[54px]">
+                <h1 className="text-[40px] font-black leading-none tracking-tight sm:text-[48px] print:text-[52px]">
                   <span className="text-white">BizSphere </span>
                   <span className="bg-gradient-to-r from-sky-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
                     AI
                   </span>
                 </h1>
-                <p className="mt-1.5 text-[18px] font-extrabold tracking-[0.09em] text-white uppercase">
+                <p className="mt-1 text-[15px] font-extrabold tracking-[0.08em] text-white uppercase sm:text-[17px]">
                   YOUR SMART BUSINESS ASSISTANT
                 </p>
-                <div className="mt-2.5 inline-flex rounded-full bg-white px-5 py-1 text-[13px] font-black tracking-[0.16em] text-[#0b1f4c] shadow-sm">
+                <div className="mt-2 inline-flex rounded-full bg-white px-4 py-1 text-[11.5px] font-black tracking-[0.14em] text-[#0b1f4c] shadow-sm sm:text-[12.5px]">
                   SALES &nbsp;•&nbsp; MARKETING &nbsp;•&nbsp; HR &nbsp;•&nbsp; BUSINESS
                 </div>
               </div>
             </div>
 
             {/* Right Speech Bubble & Powered By */}
-            <div className="flex w-full flex-col items-end md:w-[270px]">
-              <div className="relative rounded-2xl border border-cyan-400/50 bg-[#0d2459] px-4 py-3 text-[12.5px] leading-snug text-slate-100 shadow-md">
+            <div className="flex w-full shrink-0 flex-col items-end sm:w-[235px] print:w-[255px]">
+              <div className="relative rounded-2xl border border-cyan-400/50 bg-[#0d2459] px-3.5 py-2.5 text-[11.5px] leading-snug text-slate-100 shadow-md">
                 An AI-powered chatbot designed to help users understand Sales, Marketing, HR and Business Management through instant answers and practical explanations.
               </div>
-              <div className="mt-2.5 text-right">
-                <p className="text-[11px] font-bold text-slate-300">Powered by</p>
-                <p className="text-[13.5px] font-extrabold text-amber-300">
+              <div className="mt-2 text-right">
+                <p className="text-[10.5px] font-bold text-slate-300">Powered by</p>
+                <p className="text-[12.5px] font-extrabold text-amber-300">
                   Gemini AI &nbsp;+&nbsp; Next.js &nbsp;+&nbsp; Web
                 </p>
               </div>
